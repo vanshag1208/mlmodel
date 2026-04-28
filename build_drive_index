@@ -1,0 +1,23 @@
+import gdown
+import json
+import re
+
+DRIVE_FOLDER_ID = "15WnWLvP8NqeIabD-dL4FNm62Krhh-HSc"
+
+print("Building Drive index...")
+files = gdown.download_folder(
+    id=DRIVE_FOLDER_ID,
+    skip_download=True,
+    quiet=False,
+    use_cookies=False,
+)
+
+index = {}
+for f in files:
+    filename = f.path.split("\\")[-1].split("/")[-1]
+    index[filename] = f.id
+
+with open("ml_models/drive_index.json", "w") as fp:
+    json.dump(index, fp)
+
+print(f"Index saved: {len(index)} files")
